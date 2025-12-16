@@ -1,0 +1,172 @@
+Crie um projeto completo chamado IAFinanceCRM usando PHP + MySQL + TailwindCSS (CDN), responsivo, mobile-first, com aparência de aplicativo e suporte completo a PWA (instalável via “Adicionar à Tela Inicial”).
+O sistema deve incluir todo o código-fonte, com organização de pastas, backend, frontend, banco de dados, autenticação, CRUDs e dashboard funcional.
+
+🔹 1. Estrutura completa do projeto
+Crie a seguinte organização:
+
+   index.php (login)
+   register.php
+   dashboard.php
+   receitas.php
+   despesas.php
+   usuarios.php
+
+/api
+   login.php
+   register.php
+   create_receita.php
+   create_despesa.php
+   list_receitas.php
+   list_despesas.php
+   list_usuarios.php
+   delete_receita.php
+   delete_despesa.php
+
+/src
+   db.php
+   auth.php
+   utils.php
+
+/assets
+   logo.svg
+   icons/
+manifest.json
+service-worker.js
+
+🔹 2. Banco de Dados MySQL
+Gerar um script SQL com tabelas:
+1. users
+    * id
+    * nome
+    * email
+    * senha_hash
+    * role (admin ou normal)
+    * created_at
+2. receitas
+    * id
+    * user_id
+    * descricao
+    * valor
+    * categoria
+    * data
+3. despesas
+    * id
+    * user_id
+    * descricao
+    * valor
+    * categoria
+    * data
+Adicionar chaves estrangeiras, índices e tipos adequados.
+
+🔹 3. Funcionalidades Obrigatórias
+Login & Usuários
+* Registro de usuário com senha hash
+* Login com sessão
+* Permissão de admin para visualizar todos os usuários
+* Usuário comum vê apenas suas próprias movimentações
+
+Receitas
+* Criar receita
+* Listar receitas
+* Editar receita
+* Excluir receita
+* Filtro por período, categoria e valor
+* Total de receitas na dashboard
+
+Despesas
+* Criar despesa
+* Listar despesas
+* Editar despesa
+* Excluir despesa
+* Filtro por período, categoria e valor
+* Total de despesas na dashboard
+
+Dashboard (principal)
+Gerar um layout profissional em Tailwind com:
+* Total de receitas
+* Total de despesas
+* Balanço geral (positivo/negativo)
+* Badge indicando “Empresa positiva” ou “Empresa no vermelho”
+* Gráfico simples de barras ou linhas (JS puro)
+* Ranking das categorias que mais gastam
+* Últimos lançamentos
+* Atalhos rápidos (Adicionar receita / Adicionar despesa)
+
+🔹 4. Backend (API em PHP)
+Criar endpoints em /api/ que retornam JSON, como:
+* login.php
+* register.php
+* create_receita.php
+* create_despesa.php
+* list_receitas.php
+* list_despesas.php
+* delete_receita.php
+* delete_despesa.php
+Usar PDO com prepared statements para segurança.
+
+🔹 5. Autenticação e Segurança
+Implementar:
+* Sessão PHP
+* Middleware em auth.php
+* Verificação de usuário logado
+* Role “admin” para gerenciar usuários
+* Redirecionamento para login se não autenticado
+
+🔹 6. Layout estilo aplicativo (TailwindCSS)
+Implementar:
+* Navbar inferior estilo app (Home, Receitas, Despesas, Perfil)
+* Cabeçalho moderno
+* Botões grandes com ícones
+* Cards com sombreamento suave
+* Tema escuro e claro
+* Micro animações com Tailwind Transition
+* Foco forte em mobile-first
+
+🔹 7. Transformar em PWA
+Gerar:
+* manifest.json completo
+* Ícones em 192px e 512px (pode ser base64)
+* service-worker.js com:
+    * cache básico
+    * offline fallback
+* Instalação via “Adicionar à Tela Inicial”
+
+🔹 8. Páginas que devem ser criadas
+index.php (Login page)
+* Tela minimalista
+* Logo
+* Formulário de login
+* Link “Criar conta”
+dashboard.php
+* Gráfico
+* KPIs
+* Balanço
+* Atalhos
+receitas.php
+* Listagem
+* Filtros
+* Form de criar receita
+despesas.php
+* Listagem
+* Filtros
+* Form de criar despesa
+usuarios.php (somente admin)
+* Lista de usuários da empresa
+* Criar e remover
+
+🔹 9. Instruções de Deploy
+Gerar instruções para:
+* Subir em hospedagem PHP
+* Criar banco no MySQL
+* Configurar conexão
+* Ativar PWA
+* Testar no celular
+
+🔹 10. Requisitos finais
+O Gemini deve gerar:
+* Todo o código completo
+* Todos os arquivos
+* Todas as telas
+* Script SQL
+* Instruções de instalação e uso
+* Frontend e backend totalmente funcionais
